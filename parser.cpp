@@ -11,6 +11,7 @@
 #include<unordered_map>
 #include<cmath>
 #include<queue>
+#include<bits/stdc++.h>
 
 using namespace std;
 using ll = long long;
@@ -72,8 +73,20 @@ int main() {
                 }
 
                 cout << '\n';
-                int type = (int)(pct_data[12] << 8) + (int)pct_data[13]; //интернет тип/протокол
-                cout << "интернет тип: " << type << '\n';
+                int type = (int)(pct_data[12] << 8) | (int)pct_data[13]; //интернет тип/протокол
+                cout << type << '\n';
+                if (type == 0x0800) {
+                    cout << "интернет тип: IPv4" << '\n';
+                    bitset<8> bs((int)pct_data[14]);
+                    int sum = 0; // подсчет длины ip заголовка
+
+                    for (int i = 0; i < 4; i++) {
+                        if (bs[i] == 1) sum += pow(2, i);
+                    }
+
+                    sum = sum * 4;
+                    cout << dec << "длина ip заголовка: " << sum << '\n'; 
+                }
             }
         }
         x = x -> next;
