@@ -11,11 +11,30 @@
 #include<unordered_map>
 #include<cmath>
 #include<queue>
+#include<cstdint>
 #include<bits/stdc++.h>
 
 using namespace std;
 using ll = long long;
 const int inf = 1e9+7;
+
+struct ICMP_m{
+    uint8_t type;
+    uint8_t code;
+    uint16_t check_sum;
+}
+
+void ICMP_pars(const u_char* pct_data, int icmp_ind) {
+    ICMP_m icmp;
+    icmp.type = (static_cast)pct_data[icmp_ind];
+    icmp.code = (static_cast)pct_data[icmp_ind + 1];
+    icmp.check_sum = (static_cast)(pct_data[icmp_ind + 2] << 8) | (static_cast)pct_data[icmp_ind + 3];
+
+    if (icmp.type == 0) {
+        uint16_t idenf = (static_cast)(pct_data[icmp_ind + 4] << 8) | (static_cast)pct_data[icmp_ind + 5];
+        uint16_t number = (static_cast)(pct_data[icmp_ind + 6] << 8) | (static_cast)pct_data[icmp_ind + 7];
+    }
+}
 
 //g++ parser.cpp -o parser -lpcap
 
@@ -24,6 +43,7 @@ int main() {
     std::cin.tie(0);
     std::cout.tie(0);
 
+    cout << "hello, world, idi nahui" << '\n';
     char errbuf[PCAP_ERRBUF_SIZE];
 
     pcap_if_t* x;
@@ -86,6 +106,84 @@ int main() {
 
                     sum = sum * 4;
                     cout << dec << "длина ip заголовка: " << sum << '\n'; 
+
+                    //дальше деление на стандартные поля ip заголовка
+                    
+                    uint16_t TotLen = (static_cast)(pct_data[16] << 8) | (static_cast)pct_data[17]; //вся длина пакета для ip4 вместе полезной инфой
+                    uint16_t Idenf = (static_cast)(pct_data[18] << 8) | (static_cast)pct_data[19]; //идентификатор для разобранных пакетов
+                    uint16_t Flags_Fragmet = (static_cast)(pct_data[20] << 8) | (static_cast)pct_data[21];
+                    uint8_t TTL = (static_cast)pct_data[22];
+                    uint8_t protocol = (static_cast)pct_data[23]; // протокол TCP/UDP и тд
+
+                    if (protocol == 1) {
+                        //ICMP
+                        cout << "протокол: ICMP" << '\n';
+                        int icmp_ind = 14 + sum;
+                        ICMP(pct_data, icmp_ind);
+
+                    } else if (protocol == 2) {
+                        //IGMP
+
+                    } else if (protocol == 4) {
+                        //IPv4
+
+                    } else if (protocol == 6) {
+                        //TCP
+
+                    } else if (protocol == 8) {
+                        //EGP
+
+                    } else if (protocol == 17) {
+                        //UDP
+
+                    } else if (protocol == 33) {
+                        //DCCP
+
+                    } else if (protocol == 41) {
+                        //IPv6
+
+                    } else if (protocol == 46) {
+                        //RSVP
+
+                    } else if (protocol == 47) {
+                        //GRE
+
+                    } else if (protocol == 50) {
+                        //ESP
+
+                    } else if (protocol == 51) {
+                        //AH
+
+                    } else if (protocol == 58) {
+                        //ICMPv6
+
+                    } else if (protocol == 88) {
+                        //EIGRP
+
+                    } else if (protocol == 89) {
+                        //OSPF
+
+                    } else if (protocol == 103) {
+                        //PIM
+
+                    } else if (protocol == 108) {
+                        //IPComp
+
+                    } else if (protocol == 112) {
+                        //VRRP
+
+                    } else if (protocol == 115) {
+                        //L2TP
+
+                    } else if (protocol == 132) {
+                        //SCTP
+
+                    } else if (protocol == 136) {
+                        //UDP-Lite
+
+                    } else {
+                        //неизвестный тип
+                    }
                 }
             }
         }
